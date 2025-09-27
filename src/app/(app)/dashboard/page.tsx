@@ -42,6 +42,7 @@ export default function Dashboard() {
       setRecentProposals(data.slice(0, 5));
     });
 
+    // Generate random data only on the client
     setSubmissionData([
         { month: "Aug", total: Math.floor(Math.random() * 5) + 1 },
         { month: "Sep", total: Math.floor(Math.random() * 5) + 1 },
