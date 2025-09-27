@@ -23,6 +23,7 @@ import { useToast } from "@/hooks/use-toast";
 import React from "react";
 import { readFileAsDataURL } from "@/lib/utils";
 import { Loader2, UploadCloud } from "lucide-react";
+import { Label } from "@/components/ui/label";
 
 const SubmissionSchema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters."),
