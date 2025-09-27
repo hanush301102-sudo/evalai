@@ -35,14 +35,15 @@ export default function Dashboard() {
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [recentProposals, setRecentProposals] = useState<Proposal[]>([]);
   const [submissionData, setSubmissionData] = useState<any[]>([]);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
     getProposals().then(data => {
       setProposals(data);
       setRecentProposals(data.slice(0, 5));
     });
 
-    // Generate random data only on the client
     setSubmissionData([
         { month: "Aug", total: Math.floor(Math.random() * 5) + 1 },
         { month: "Sep", total: Math.floor(Math.random() * 5) + 1 },
@@ -55,6 +56,10 @@ export default function Dashboard() {
   const approvedCount = allProposals.filter(p => p.status === 'Approved').length;
   const pendingCount = allProposals.filter(p => ['Submitted', 'Under Review'].includes(p.status)).length;
   const totalBudget = allProposals.reduce((sum, p) => sum + p.budget, 0);
+
+  if (!isClient) {
+    return null; 
+  }
 
   return (
     <div className="flex min-h-screen w-full flex-col">
