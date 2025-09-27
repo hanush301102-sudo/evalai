@@ -1,3 +1,6 @@
+
+'use client';
+
 import { getProposals } from '@/lib/data';
 import {
   Table,
@@ -28,10 +31,15 @@ import Link from 'next/link';
 import { formatDistanceToNow } from 'date-fns';
 import { formatCurrency } from '@/lib/utils';
 import { StatusBadge } from '@/components/status-badge';
-import { Badge } from '@/components/ui/badge';
+import React, { useState, useEffect } from 'react';
+import { Proposal } from '@/lib/types';
 
-export default async function ProposalsPage() {
-  const proposals = await getProposals();
+export default function ProposalsPage() {
+  const [proposals, setProposals] = useState<Proposal[]>([]);
+
+  useEffect(() => {
+    getProposals().then(setProposals);
+  }, []);
 
   return (
     <Card>

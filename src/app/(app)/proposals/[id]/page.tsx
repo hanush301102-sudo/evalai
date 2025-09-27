@@ -1,3 +1,5 @@
+
+'use client';
 import { getProposalById } from "@/lib/data";
 import { notFound } from "next/navigation";
 import {
@@ -26,16 +28,28 @@ import { ProposalScoreChart } from "@/components/proposal-score-chart";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Textarea } from "@/components/ui/textarea";
 import { ScoreExplanationDialog } from "@/components/score-explanation-dialog";
+import React, { useState, useEffect } from "react";
+import { Proposal } from "@/lib/types";
 
-export default async function ProposalDetailPage({
+export default function ProposalDetailPage({
   params,
 }: {
   params: { id: string };
 }) {
-  const proposal = await getProposalById(params.id);
+  const [proposal, setProposal] = useState<Proposal | null>(null);
+
+  useEffect(() => {
+    getProposalById(params.id).then(p => {
+      if (!p) {
+        notFound();
+      }
+      setProposal(p);
+    });
+  }, [params.id]);
+
 
   if (!proposal) {
-    notFound();
+    return <div>Loading...</div>;
   }
 
   const latestVersion = proposal.versions[proposal.versions.length - 1];

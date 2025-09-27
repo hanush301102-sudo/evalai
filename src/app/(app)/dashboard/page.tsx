@@ -1,3 +1,5 @@
+
+'use client';
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -26,22 +28,32 @@ import { formatCurrency } from "@/lib/utils";
 import { StatusBadge } from "@/components/status-badge";
 import { ProposalScoreChart } from "@/components/proposal-score-chart";
 import { formatDistanceToNow } from "date-fns";
+import { useState, useEffect } from "react";
+import { type Proposal } from "@/lib/types";
 
-export default async function Dashboard() {
-  const proposals = await getProposals();
-  const recentProposals = proposals.slice(0, 5);
+export default function Dashboard() {
+  const [proposals, setProposals] = useState<Proposal[]>([]);
+  const [recentProposals, setRecentProposals] = useState<Proposal[]>([]);
+  const [submissionData, setSubmissionData] = useState<any[]>([]);
+
+  useEffect(() => {
+    getProposals().then(data => {
+      setProposals(data);
+      setRecentProposals(data.slice(0, 5));
+    });
+
+    setSubmissionData([
+        { month: "Aug", total: Math.floor(Math.random() * 5) + 1 },
+        { month: "Sep", total: Math.floor(Math.random() * 5) + 1 },
+        { month: "Oct", total: Math.floor(Math.random() * 5) + 1 },
+        { month: "Nov", total: Math.floor(Math.random() * 5) + 1 },
+      ]);
+  }, []);
   
   const totalProposals = allProposals.length;
   const approvedCount = allProposals.filter(p => p.status === 'Approved').length;
   const pendingCount = allProposals.filter(p => ['Submitted', 'Under Review'].includes(p.status)).length;
   const totalBudget = allProposals.reduce((sum, p) => sum + p.budget, 0);
-
-  const submissionData = [
-    { month: "Aug", total: Math.floor(Math.random() * 5) + 1 },
-    { month: "Sep", total: Math.floor(Math.random() * 5) + 1 },
-    { month: "Oct", total: Math.floor(Math.random() * 5) + 1 },
-    { month: "Nov", total: Math.floor(Math.random() * 5) + 1 },
-  ];
 
   return (
     <div className="flex min-h-screen w-full flex-col">
@@ -71,7 +83,7 @@ export default async function Dashboard() {
             <CardContent>
               <div className="text-2xl font-bold">{approvedCount}</div>
               <p className="text-xs text-muted-foreground">
-                {((approvedCount / totalProposals) * 100).toFixed(0)}% approval rate
+                {totalProposals > 0 ? ((approvedCount / totalProposals) * 100).toFixed(0) : 0}% approval rate
               </p>
             </CardContent>
           </Card>
