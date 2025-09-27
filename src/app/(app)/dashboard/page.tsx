@@ -23,7 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getProposals, proposals as allProposals } from "@/lib/data";
+import { getProposals } from "@/lib/data";
 import { formatCurrency } from "@/lib/utils";
 import { StatusBadge } from "@/components/status-badge";
 import { ProposalScoreChart } from "@/components/proposal-score-chart";
@@ -36,12 +36,20 @@ export default function Dashboard() {
   const [recentProposals, setRecentProposals] = useState<Proposal[]>([]);
   const [submissionData, setSubmissionData] = useState<any[]>([]);
   const [isClient, setIsClient] = useState(false);
+  const [totalProposals, setTotalProposals] = useState(0);
+  const [approvedCount, setApprovedCount] = useState(0);
+  const [pendingCount, setPendingCount] = useState(0);
+  const [totalBudget, setTotalBudget] = useState(0);
 
   useEffect(() => {
     setIsClient(true);
     getProposals().then(data => {
       setProposals(data);
       setRecentProposals(data.slice(0, 5));
+      setTotalProposals(data.length);
+      setApprovedCount(data.filter(p => p.status === 'Approved').length);
+      setPendingCount(data.filter(p => ['Submitted', 'Under Review'].includes(p.status)).length);
+      setTotalBudget(data.reduce((sum, p) => sum + p.budget, 0));
     });
 
     setSubmissionData([
@@ -52,11 +60,6 @@ export default function Dashboard() {
       ]);
   }, []);
   
-  const totalProposals = allProposals.length;
-  const approvedCount = allProposals.filter(p => p.status === 'Approved').length;
-  const pendingCount = allProposals.filter(p => ['Submitted', 'Under Review'].includes(p.status)).length;
-  const totalBudget = allProposals.reduce((sum, p) => sum + p.budget, 0);
-
   if (!isClient) {
     return null; 
   }
@@ -147,7 +150,7 @@ export default function Dashboard() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {recentProposals.map((proposal) => (
+                  {recentProposals.length > 0 ? recentProposals.map((proposal) => (
                     <TableRow key={proposal.id}>
                       <TableCell>
                         <Link href={`/proposals/${proposal.id}`} className="hover:underline">
@@ -167,7 +170,11 @@ export default function Dashboard() {
                         <StatusBadge status={proposal.status} />
                       </TableCell>
                     </TableRow>
-                  ))}
+                  )) : (
+                    <TableRow>
+                      <TableCell colSpan={4} className="text-center">No recent proposals.</TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
             </CardContent>
