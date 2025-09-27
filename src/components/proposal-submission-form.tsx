@@ -1,6 +1,8 @@
+
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -52,7 +54,7 @@ function SubmitButton() {
 export function ProposalSubmissionForm() {
   const { toast } = useToast();
   const initialState: SubmissionState = {};
-  const [state, dispatch] = useFormState(submitProposal, initialState);
+  const [state, dispatch] = useActionState(submitProposal, initialState);
 
   const form = useForm<SubmissionFormValues>({
     resolver: zodResolver(SubmissionSchema),
