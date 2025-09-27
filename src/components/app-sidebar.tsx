@@ -1,0 +1,99 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  LayoutDashboard,
+  FileText,
+  PlusCircle,
+  BarChart2,
+  Settings,
+  User,
+} from "lucide-react";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+import { Logo } from "@/components/logo";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { users } from "@/lib/data";
+
+const navigation = [
+  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { name: "Proposals", href: "/proposals", icon: FileText },
+  { name: "Submit", href: "/submit", icon: PlusCircle },
+  { name: "Analytics", href: "/analytics", icon: BarChart2 },
+];
+
+const bottomNav = [{ name: "Settings", href: "/settings", icon: Settings }];
+
+export function AppSidebar({ isMobile = false }: { isMobile?: boolean }) {
+  const pathname = usePathname();
+  const currentUser = users[0];
+
+  const navClasses = isMobile ? "" : "h-full flex-col border-r bg-card text-card-foreground";
+  const sidebarContent = (
+    <div className={cn("flex", navClasses)}>
+      <div className="flex flex-col gap-2 flex-1">
+        <div className="flex h-16 items-center border-b px-6">
+          <Link href="/dashboard">
+            <Logo />
+          </Link>
+        </div>
+        <nav className="flex-1 grid items-start px-4 text-sm font-medium">
+          {navigation.map((item) => {
+            const isActive = pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )}
+              >
+                <item.icon className="h-4 w-4" />
+                {item.name}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+      <div className="mt-auto p-4 border-t">
+        <nav className="grid gap-1">
+          {bottomNav.map((item) => {
+            const isActive = pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                  isActive && "bg-muted text-primary"
+                )}
+              >
+                <item.icon className="h-4 w-4" />
+                {item.name}
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="flex items-center gap-3 mt-4">
+          <Image
+            src={currentUser.avatarUrl}
+            width={40}
+            height={40}
+            alt="User Avatar"
+            className="rounded-full"
+            data-ai-hint={PlaceHolderImages.find(i => i.imageUrl === currentUser.avatarUrl)?.imageHint}
+          />
+          <div className="flex flex-col">
+            <span className="font-semibold text-sm">{currentUser.name}</span>
+            <span className="text-xs text-muted-foreground">{currentUser.email}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  if (isMobile) return sidebarContent;
+
+  return <aside className="hidden lg:block lg:w-64">{sidebarContent}</aside>;
+}

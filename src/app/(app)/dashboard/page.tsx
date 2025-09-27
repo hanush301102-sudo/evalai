@@ -1,0 +1,172 @@
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  FileText,
+  CheckCircle2,
+  AlertCircle,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { getProposals, proposals as allProposals } from "@/lib/data";
+import { formatCurrency } from "@/lib/utils";
+import { StatusBadge } from "@/components/status-badge";
+import { ProposalScoreChart } from "@/components/proposal-score-chart";
+import { formatDistanceToNow } from "date-fns";
+
+export default async function Dashboard() {
+  const proposals = await getProposals();
+  const recentProposals = proposals.slice(0, 5);
+  
+  const totalProposals = allProposals.length;
+  const approvedCount = allProposals.filter(p => p.status === 'Approved').length;
+  const pendingCount = allProposals.filter(p => ['Submitted', 'Under Review'].includes(p.status)).length;
+  const totalBudget = allProposals.reduce((sum, p) => sum + p.budget, 0);
+
+  const submissionData = [
+    { month: "Aug", total: Math.floor(Math.random() * 5) + 1 },
+    { month: "Sep", total: Math.floor(Math.random() * 5) + 1 },
+    { month: "Oct", total: Math.floor(Math.random() * 5) + 1 },
+    { month: "Nov", total: Math.floor(Math.random() * 5) + 1 },
+  ];
+
+  return (
+    <div className="flex min-h-screen w-full flex-col">
+      <main className="flex flex-1 flex-col gap-4 md:gap-8">
+        <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">
+                Total Proposals
+              </CardTitle>
+              <FileText className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{totalProposals}</div>
+              <p className="text-xs text-muted-foreground">
+                +1 from last month
+              </p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">
+                Approved
+              </CardTitle>
+              <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{approvedCount}</div>
+              <p className="text-xs text-muted-foreground">
+                {((approvedCount / totalProposals) * 100).toFixed(0)}% approval rate
+              </p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Pending Review</CardTitle>
+              <AlertCircle className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{pendingCount}</div>
+              <p className="text-xs text-muted-foreground">
+                In queue for evaluation
+              </p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Total Funding</CardTitle>
+              <div className="h-4 w-4 text-muted-foreground font-bold text-lg">$</div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{formatCurrency(totalBudget)}</div>
+              <p className="text-xs text-muted-foreground">
+                Across all proposals
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+        <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
+          <Card className="xl:col-span-2">
+            <CardHeader className="flex flex-row items-center">
+              <div className="grid gap-2">
+                <CardTitle>Recent Proposals</CardTitle>
+                <CardDescription>
+                  An overview of the latest submissions.
+                </CardDescription>
+              </div>
+              <Button asChild size="sm" className="ml-auto gap-1">
+                <Link href="/proposals">
+                  View All
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Proposal</TableHead>
+                    <TableHead className="hidden xl:table-cell">
+                      Submitted
+                    </TableHead>
+                    <TableHead className="text-right">Budget</TableHead>
+                    <TableHead className="text-right">Status</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {recentProposals.map((proposal) => (
+                    <TableRow key={proposal.id}>
+                      <TableCell>
+                        <Link href={`/proposals/${proposal.id}`} className="hover:underline">
+                          <div className="font-medium">{proposal.title}</div>
+                          <div className="hidden text-sm text-muted-foreground md:inline">
+                            {proposal.submittedBy}
+                          </div>
+                        </Link>
+                      </TableCell>
+                      <TableCell className="hidden xl:table-cell">
+                        {formatDistanceToNow(new Date(proposal.submittedAt), { addSuffix: true })}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        {formatCurrency(proposal.budget)}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <StatusBadge status={proposal.status} />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Submission Trends</CardTitle>
+              <CardDescription>
+                Number of submissions over the last 4 months.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ProposalScoreChart data={submissionData} type="bar"/>
+            </CardContent>
+          </Card>
+        </div>
+      </main>
+    </div>
+  );
+}
