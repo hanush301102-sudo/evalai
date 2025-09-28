@@ -8,15 +8,17 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
-import { users } from "@/lib/data";
+import { users as getUsers } from "@/lib/data";
+import { User } from "@/lib/types";
 import React, { useEffect, useState } from "react";
 
 export default function SettingsPage() {
   const { toast } = useToast();
-  const [currentUser, setCurrentUser] = useState(users[0]);
+  const [currentUser, setCurrentUser] = useState<User | undefined>(undefined);
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
+    setCurrentUser(getUsers()[0]);
     // Check for saved theme in localStorage or default to system preference
     const isDark = localStorage.getItem('theme') === 'dark' || 
                    (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -43,6 +45,10 @@ export default function SettingsPage() {
       title: "Profile Updated",
       description: "Your profile information has been saved.",
     });
+  }
+
+  if (!currentUser) {
+    return null; // Or a loading spinner
   }
 
   return (

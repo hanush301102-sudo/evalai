@@ -14,8 +14,9 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/logo";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { users } from "@/lib/data";
+import { users as getUsers } from "@/lib/data";
 import { useEffect, useState } from "react";
+import { User } from "@/lib/types";
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -31,11 +32,12 @@ const bottomNav = [
 
 export function AppSidebar({ isMobile = false }: { isMobile?: boolean }) {
   const pathname = usePathname();
-  const currentUser = users[0];
+  const [currentUser, setCurrentUser] = useState<User | undefined>(undefined);
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
+    setCurrentUser(getUsers()[0]);
   }, []);
 
   if (!isClient) {
@@ -88,20 +90,22 @@ export function AppSidebar({ isMobile = false }: { isMobile?: boolean }) {
             );
           })}
         </nav>
-        <div className="flex items-center gap-3 mt-4">
-          <Image
-            src={currentUser.avatarUrl}
-            width={40}
-            height={40}
-            alt="User Avatar"
-            className="rounded-full"
-            data-ai-hint={PlaceHolderImages.find(i => i.imageUrl === currentUser.avatarUrl)?.imageHint}
-          />
-          <div className="flex flex-col">
-            <span className="font-semibold text-sm">{currentUser.name}</span>
-            <span className="text-xs text-muted-foreground">{currentUser.email}</span>
+        {currentUser && (
+          <div className="flex items-center gap-3 mt-4">
+            <Image
+              src={currentUser.avatarUrl}
+              width={40}
+              height={40}
+              alt="User Avatar"
+              className="rounded-full"
+              data-ai-hint={PlaceHolderImages.find(i => i.imageUrl === currentUser.avatarUrl)?.imageHint}
+            />
+            <div className="flex flex-col">
+              <span className="font-semibold text-sm">{currentUser.name}</span>
+              <span className="text-xs text-muted-foreground">{currentUser.email}</span>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
