@@ -1,3 +1,4 @@
+
 "use server";
 
 import { revalidatePath } from "next/cache";
@@ -48,6 +49,7 @@ export async function submitProposal(prevState: SubmissionState, formData: FormD
   
   const { title, abstract, keywords, budget, fileDataUri } = validatedFields.data;
 
+  let newProposalId: string | null = null;
   try {
     const evaluationResult = await aiScoreProposal({
       title,
@@ -77,6 +79,7 @@ export async function submitProposal(prevState: SubmissionState, formData: FormD
     
     // In a real app, you would save this to a database
     proposals.unshift(newProposal);
+    newProposalId = newProposal.id;
 
   } catch (error) {
     console.error("AI scoring failed:", error);
@@ -88,7 +91,13 @@ export async function submitProposal(prevState: SubmissionState, formData: FormD
 
   revalidatePath("/dashboard");
   revalidatePath("/proposals");
-  redirect(`/proposals/${proposals[0].id}`);
+  
+  if (newProposalId) {
+    redirect(`/proposals/${newProposalId}`);
+  }
+
+  // This part is not reachable if redirect happens, but it's good practice
+  return { message: "Submission successful" };
 }
 
 
