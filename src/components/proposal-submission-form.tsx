@@ -30,8 +30,9 @@ const SubmissionSchema = z.object({
   abstract: z.string().min(20, "Abstract must be at least 20 characters."),
   keywords: z.string().min(3, "Please provide at least one keyword."),
   budget: z.coerce.number().min(1000, "Budget must be at least $1,000."),
-  file: z.instanceof(File).refine(file => file.size > 0, 'File is required.'),
-  fileDataUri: z.string(),
+  fileDataUri: z.string().refine(val => val.startsWith('data:'), {
+    message: "File is required."
+  }),
 });
 
 type SubmissionFormValues = z.infer<typeof SubmissionSchema>;
@@ -56,6 +57,7 @@ export function ProposalSubmissionForm() {
   const { toast } = useToast();
   const initialState: SubmissionState = {};
   const [state, dispatch] = useActionState(submitProposal, initialState);
+  const [fileName, setFileName] = React.useState<string | null>(null);
 
   const form = useForm<SubmissionFormValues>({
     resolver: zodResolver(SubmissionSchema),
@@ -72,13 +74,13 @@ export function ProposalSubmissionForm() {
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
-      form.setValue('file', file);
+      setFileName(file.name);
       try {
         const dataUrl = await readFileAsDataURL(file);
-        form.setValue('fileDataUri', dataUrl);
+        form.setValue('fileDataUri', dataUrl, { shouldValidate: true });
       } catch (error) {
         console.error("Failed to read file", error);
-        form.setError('file', { type: 'manual', message: 'Could not read file.' });
+        form.setError('fileDataUri', { type: 'manual', message: 'Could not read file.' });
       }
     }
   };
@@ -160,7 +162,7 @@ export function ProposalSubmissionForm() {
         />
         <FormField
           control={form.control}
-          name="file"
+          name="fileDataUri"
           render={({ field }) => (
             <FormItem>
               <FormLabel>Proposal Document</FormLabel>
@@ -179,7 +181,7 @@ export function ProposalSubmissionForm() {
                       <p className="pl-1">or drag and drop</p>
                     </div>
                     <p className="text-xs text-muted-foreground">PDF, DOC, DOCX, TXT up to 10MB</p>
-                    {field.value?.name && <p className="text-xs text-foreground pt-2">{field.value.name}</p>}
+                    {fileName && <p className="text-xs text-foreground pt-2">{fileName}</p>}
                   </div>
                 </div>
               </FormControl>
