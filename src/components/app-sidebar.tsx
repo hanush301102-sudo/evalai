@@ -1,3 +1,4 @@
+
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -27,9 +28,8 @@ export function AppSidebar({ isMobile = false }: { isMobile?: boolean }) {
   const pathname = usePathname();
   const currentUser = users[0];
 
-  const navClasses = isMobile ? "" : "h-full flex-col border-r bg-sidebar text-sidebar-foreground";
   const sidebarContent = (
-    <div className={cn("flex", navClasses)}>
+    <div className={cn("flex h-full flex-col", isMobile ? "" : "border-r bg-sidebar text-sidebar-foreground")}>
       <div className="flex flex-col gap-2 flex-1">
         <div className="flex h-16 items-center border-b px-6">
           <Link href="/dashboard">

@@ -29,7 +29,6 @@ import {
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { useSidebar } from "@/components/ui/sidebar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 import { AppSidebar } from "./app-sidebar";
