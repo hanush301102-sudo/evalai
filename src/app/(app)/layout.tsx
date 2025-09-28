@@ -9,15 +9,15 @@ import {
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
-      <div className="min-h-screen lg:flex">
+      <Sidebar>
         <AppSidebar />
-        <main className="flex-1">
-          <AppHeader />
-          <div className="p-4 lg:p-8">
-            {children}
-          </div>
-        </main>
-      </div>
+      </Sidebar>
+      <SidebarInset>
+        <AppHeader />
+        <div className="p-4 lg:p-8">
+          {children}
+        </div>
+      </SidebarInset>
     </SidebarProvider>
   );
 }
