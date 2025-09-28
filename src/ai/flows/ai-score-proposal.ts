@@ -4,7 +4,7 @@
  * @fileOverview This file defines a Genkit flow for scoring research proposals based on novelty, technical feasibility, and financial compliance.
  *
  * - aiScoreProposal - The main function to initiate the proposal scoring process.
- * - AIScoreProposalInput - The input type for the aiScoreProposal function.
+ * - AIScoreProposalInput - The input type for the aiScoreproposal function.
  * - AIScoreProposalOutput - The output type for the aiScoreProposal function.
  */
 
