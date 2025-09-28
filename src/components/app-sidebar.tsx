@@ -92,7 +92,5 @@ export function AppSidebar({ isMobile = false }: { isMobile?: boolean }) {
     </div>
   );
 
-  if (isMobile) return sidebarContent;
-
-  return <aside className="hidden lg:block lg:w-64">{sidebarContent}</aside>;
+  return sidebarContent;
 }
