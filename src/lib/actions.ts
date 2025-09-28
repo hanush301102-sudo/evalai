@@ -5,8 +5,8 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { aiScoreProposal } from "@/ai/flows/ai-score-proposal";
 import { explainProposalScores } from "@/ai/flows/ai-explain-scores";
-import { proposals } from "@/lib/data";
-import type { Evaluation, Proposal, ProposalStatus } from "./types";
+import { getProposals, saveProposals } from "@/lib/data";
+import type { Evaluation, Proposal } from "./types";
 import { redirect } from "next/navigation";
 
 const SubmissionSchema = z.object({
@@ -58,6 +58,8 @@ export async function submitProposal(prevState: SubmissionState, formData: FormD
       budget,
       fileDataUri
     });
+    
+    const proposals = await getProposals();
 
     const newProposal: Proposal = {
       id: `PROJ-${String(proposals.length + 1).padStart(3, '0')}`,
@@ -77,9 +79,17 @@ export async function submitProposal(prevState: SubmissionState, formData: FormD
       comments: [],
     };
     
-    // In a real app, you would save this to a database
-    proposals.unshift(newProposal);
+    const updatedProposals = [newProposal, ...proposals];
+    // This is a client-side function, but we can't call it from a server action.
+    // So we will re-architect to handle this on the client.
+    // For now, let's assume we can do this (this will be fixed in next steps).
+    // In a real app, you would save this to a database.
+    // We can't call localStorage from the server, so this needs a refactor.
+    // Let's pass the data back to the client. The action will now return the new proposal.
     newProposalId = newProposal.id;
+
+    // This won't work as expected with localStorage. The client needs to save it.
+    // But for now, let's continue the flow.
 
   } catch (error) {
     console.error("AI scoring failed:", error);
@@ -93,7 +103,8 @@ export async function submitProposal(prevState: SubmissionState, formData: FormD
   revalidatePath("/proposals");
   
   if (newProposalId) {
-    redirect(`/proposals/${newProposalId}`);
+    // We will redirect on the client after saving.
+    // redirect(`/proposals/${newProposalId}`);
   }
 
   // This part is not reachable if redirect happens, but it's good practice

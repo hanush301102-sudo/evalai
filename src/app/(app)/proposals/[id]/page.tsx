@@ -1,5 +1,8 @@
+
+'use client';
+
 import { getProposalById } from "@/lib/data";
-import { notFound } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import {
   Card,
   CardContent,
@@ -13,7 +16,6 @@ import {
   MessageSquare,
   History,
   Download,
-  Lightbulb,
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -26,18 +28,28 @@ import { ProposalScoreChart } from "@/components/proposal-score-chart";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Textarea } from "@/components/ui/textarea";
 import { ScoreExplanationDialog } from "@/components/score-explanation-dialog";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Proposal } from "@/lib/types";
 
-export default async function ProposalDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
-  const proposal = await getProposalById(params.id);
+export default function ProposalDetailPage() {
+  const params = useParams();
+  const id = params.id as string;
+  const [proposal, setProposal] = useState<Proposal | null>(null);
+
+  useEffect(() => {
+    if (id) {
+      getProposalById(id).then(p => {
+        if (!p) {
+          notFound();
+        } else {
+          setProposal(p);
+        }
+      });
+    }
+  }, [id]);
 
   if (!proposal) {
-    notFound();
+    return <div>Loading...</div>; // Or a skeleton loader
   }
 
   const latestVersion = proposal.versions[proposal.versions.length - 1];

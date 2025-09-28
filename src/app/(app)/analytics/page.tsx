@@ -1,4 +1,6 @@
 
+'use client';
+
 import { getProposals } from "@/lib/data";
 import { AnalyticsCharts } from "@/components/analytics-charts";
 import {
@@ -9,9 +11,21 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { BarChart2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Proposal } from "@/lib/types";
 
-export default async function AnalyticsPage() {
-  const proposals = await getProposals();
+export default function AnalyticsPage() {
+  const [proposals, setProposals] = useState<Proposal[]>([]);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+    getProposals().then(setProposals);
+  }, []);
+
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <div>

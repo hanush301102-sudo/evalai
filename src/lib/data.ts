@@ -1,4 +1,7 @@
-import type { Proposal, User, Comment, ProposalStatus } from '@/lib/types';
+
+'use client';
+
+import type { Proposal, User, Comment } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const userAvatars = PlaceHolderImages.filter(img => img.id.startsWith('user-avatar'));
@@ -12,12 +15,29 @@ export const users: User[] = [
 
 export const comments: Comment[] = [];
 
-export const proposals: Proposal[] = [];
+// Helper to get proposals from localStorage
+const getProposalsFromStorage = (): Proposal[] => {
+  if (typeof window === 'undefined') {
+    return [];
+  }
+  const storedProposals = localStorage.getItem('proposals');
+  return storedProposals ? JSON.parse(storedProposals) : [];
+};
+
+// Helper to save proposals to localStorage
+export const saveProposals = (proposals: Proposal[]): void => {
+    if (typeof window === 'undefined') {
+        return;
+    }
+    localStorage.setItem('proposals', JSON.stringify(proposals));
+}
+
 
 export const getProposals = async (): Promise<Proposal[]> => {
-  return Promise.resolve(proposals);
+  return Promise.resolve(getProposalsFromStorage());
 };
 
 export const getProposalById = async (id: string): Promise<Proposal | undefined> => {
+  const proposals = getProposalsFromStorage();
   return Promise.resolve(proposals.find(p => p.id === id));
 };
