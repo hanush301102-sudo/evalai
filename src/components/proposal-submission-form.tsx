@@ -1,11 +1,9 @@
 
 "use client";
 
-import { useForm, useFormContext } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { useFormContext } from "react-hook-form";
 import { z } from "zod";
 import {
-  Form,
   FormControl,
   FormDescription,
   FormField,
@@ -26,7 +24,7 @@ import { getProposals, saveProposals } from "@/lib/data";
 import { type Proposal } from "@/lib/types";
 import { useRouter } from "next/navigation";
 
-const SubmissionSchema = z.object({
+export const SubmissionSchema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters."),
   abstract: z.string().min(20, "Abstract must be at least 20 characters."),
   keywords: z.string().min(3, "Please provide at least one keyword."),
