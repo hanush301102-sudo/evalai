@@ -37,8 +37,10 @@ export default function ProposalDetailPage({
   params: { id: string };
 }) {
   const [proposal, setProposal] = useState<Proposal | null>(null);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
     getProposalById(params.id).then(p => {
       if (!p) {
         notFound();
@@ -48,7 +50,7 @@ export default function ProposalDetailPage({
   }, [params.id]);
 
 
-  if (!proposal) {
+  if (!isClient || !proposal) {
     return <div>Loading...</div>;
   }
 

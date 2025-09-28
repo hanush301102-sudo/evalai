@@ -36,10 +36,16 @@ import { Proposal } from '@/lib/types';
 
 export default function ProposalsPage() {
   const [proposals, setProposals] = useState<Proposal[]>([]);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
     getProposals().then(setProposals);
   }, []);
+
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <>

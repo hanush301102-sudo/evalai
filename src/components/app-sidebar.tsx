@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { Logo } from "@/components/logo";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { users } from "@/lib/data";
+import { useEffect, useState } from "react";
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -27,6 +28,15 @@ const bottomNav = [{ name: "Settings", href: "/settings", icon: Settings }];
 export function AppSidebar({ isMobile = false }: { isMobile?: boolean }) {
   const pathname = usePathname();
   const currentUser = users[0];
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    return null;
+  }
 
   const sidebarContent = (
     <div className={cn("flex h-full flex-col", isMobile ? "" : "border-r bg-sidebar text-sidebar-foreground")}>

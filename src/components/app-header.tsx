@@ -32,7 +32,7 @@ import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 import { AppSidebar } from "./app-sidebar";
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 function BreadcrumbResponsive() {
   const pathname = usePathname();
@@ -73,6 +73,15 @@ function BreadcrumbResponsive() {
 
 export function AppHeader() {
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar-1');
+  const [isClient, setIsClient] = useState(false)
+ 
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
+
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
