@@ -8,6 +8,7 @@ import {
   PlusCircle,
   BarChart2,
   Settings,
+  Users,
 } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
@@ -23,7 +24,10 @@ const navigation = [
   { name: "Analytics", href: "/analytics", icon: BarChart2 },
 ];
 
-const bottomNav = [{ name: "Settings", href: "/settings", icon: Settings }];
+const bottomNav = [
+    { name: "Settings", href: "/settings", icon: Settings },
+    { name: "Admin", href: "/admin", icon: Users },
+];
 
 export function AppSidebar({ isMobile = false }: { isMobile?: boolean }) {
   const pathname = usePathname();
