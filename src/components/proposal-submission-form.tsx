@@ -167,26 +167,26 @@ export function ProposalSubmissionForm() {
             <FormItem>
               <FormLabel>Proposal Document</FormLabel>
               <FormControl>
-                <>
-                <input type="hidden" {...field} />
-                <div className="relative flex justify-center w-full h-32 px-6 pt-5 pb-6 border-2 border-dashed rounded-md border-border">
-                  <div className="space-y-1 text-center">
-                    <UploadCloud className="w-10 h-10 mx-auto text-muted-foreground" />
-                    <div className="flex text-sm text-muted-foreground">
-                      <Label
-                        htmlFor="file-upload"
-                        className="relative font-medium bg-transparent rounded-md cursor-pointer text-primary hover:text-primary/80 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-ring"
-                      >
-                        <span>Upload a file</span>
-                        <input id="file-upload" name="file-upload" type="file" className="sr-only" onChange={handleFileChange} accept=".pdf,.doc,.docx,.txt" />
-                      </Label>
-                      <p className="pl-1">or drag and drop</p>
+                <div>
+                  <input type="hidden" {...field} />
+                  <div className="relative flex justify-center w-full h-32 px-6 pt-5 pb-6 border-2 border-dashed rounded-md border-border">
+                    <div className="space-y-1 text-center">
+                      <UploadCloud className="w-10 h-10 mx-auto text-muted-foreground" />
+                      <div className="flex text-sm text-muted-foreground">
+                        <Label
+                          htmlFor="file-upload"
+                          className="relative font-medium bg-transparent rounded-md cursor-pointer text-primary hover:text-primary/80 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-ring"
+                        >
+                          <span>Upload a file</span>
+                          <input id="file-upload" name="file-upload" type="file" className="sr-only" onChange={handleFileChange} accept=".pdf,.doc,.docx,.txt" />
+                        </Label>
+                        <p className="pl-1">or drag and drop</p>
+                      </div>
+                      <p className="text-xs text-muted-foreground">PDF, DOC, DOCX, TXT up to 10MB</p>
+                      {fileName && <p className="text-xs text-foreground pt-2">{fileName}</p>}
                     </div>
-                    <p className="text-xs text-muted-foreground">PDF, DOC, DOCX, TXT up to 10MB</p>
-                    {fileName && <p className="text-xs text-foreground pt-2">{fileName}</p>}
                   </div>
                 </div>
-                </>
               </FormControl>
               <FormMessage />
             </FormItem>
