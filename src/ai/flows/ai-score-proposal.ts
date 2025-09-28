@@ -37,23 +37,21 @@ const aiScoreProposalPrompt = ai.definePrompt({
   name: 'aiScoreProposalPrompt',
   input: {schema: AIScoreProposalInputSchema},
   output: {schema: AIScoreProposalOutputSchema},
-  prompt: `You are an expert grant proposal reviewer.
+  prompt: `You are an expert grant proposal reviewer. Analyze the provided research proposal based on the following criteria and provide a score (0-100) for each:
 
-  Analyze the provided research proposal based on the following criteria and provide a score (0-100) for each:
+- Novelty: How original and innovative is the proposed research?
+- Technical Feasibility: How likely is the proposed research to be technically successful given the current state of technology and the resources requested?
+- Financial Compliance: Does the proposed budget align with the project scope and comply with standard research grant funding guidelines?
 
-  - Novelty: How original and innovative is the proposed research?
-  - Technical Feasibility: How likely is the proposed research to be technically successful given the current state of technology and the resources requested?
-  - Financial Compliance: Does the proposed budget align with the project scope and comply with standard research grant funding guidelines?
+Provide a brief explanation of your reasoning for each score.
 
-  Provide a brief explanation of your reasoning for each score.
+Title: {{{title}}}
+Abstract: {{{abstract}}}
+Keywords: {{{keywords}}}
+Budget: {{{budget}}}
+Proposal Document: {{media url=fileDataUri}}
 
-  Title: {{{title}}}
-  Abstract: {{{abstract}}}
-  Keywords: {{{keywords}}}
-  Budget: {{{budget}}}
-  Proposal Document: {{media url=fileDataUri}}
-
-  Return the scores and reasoning in the JSON format specified in the output schema.
+Return the scores and reasoning in the JSON format specified in the output schema.
 `,
 });
 
