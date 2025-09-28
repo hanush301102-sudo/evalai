@@ -98,13 +98,7 @@ export function ProposalSubmissionForm() {
   return (
     <Form {...form}>
       <form
-        onSubmit={form.handleSubmit(data => {
-            const formData = new FormData();
-            Object.entries(data).forEach(([key, value]) => {
-                formData.append(key, String(value));
-            });
-            dispatch(formData);
-        })}
+        action={dispatch}
         className="space-y-8"
       >
         <FormField
@@ -173,6 +167,8 @@ export function ProposalSubmissionForm() {
             <FormItem>
               <FormLabel>Proposal Document</FormLabel>
               <FormControl>
+                <>
+                <input type="hidden" {...field} />
                 <div className="relative flex justify-center w-full h-32 px-6 pt-5 pb-6 border-2 border-dashed rounded-md border-border">
                   <div className="space-y-1 text-center">
                     <UploadCloud className="w-10 h-10 mx-auto text-muted-foreground" />
@@ -190,6 +186,7 @@ export function ProposalSubmissionForm() {
                     {fileName && <p className="text-xs text-foreground pt-2">{fileName}</p>}
                   </div>
                 </div>
+                </>
               </FormControl>
               <FormMessage />
             </FormItem>
