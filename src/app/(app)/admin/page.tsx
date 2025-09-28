@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Table,
   TableBody,
@@ -24,9 +24,9 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle, UserPlus, Users } from 'lucide-react';
+import { MoreHorizontal, UserPlus } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { users as initialUsers } from '@/lib/data';
+import { users as getUsers } from '@/lib/data';
 import type { User } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 
@@ -38,7 +38,13 @@ const roleStyles: Record<User['role'], string> = {
 
 
 export default function AdminUsersPage() {
-  const [users, setUsers] = useState<User[]>(initialUsers);
+  const [users, setUsers] = useState<User[]>([]);
+
+  useEffect(() => {
+    // In a real app, you'd fetch this from an API.
+    // For now, we'll continue to use the mock data function.
+    setUsers(getUsers());
+  }, []);
 
   return (
     <>
