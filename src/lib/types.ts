@@ -50,3 +50,8 @@ export type User = {
   avatarUrl: string;
   role: 'Researcher' | 'Reviewer' | 'Admin';
 };
+
+export type Message = {
+    role: 'user' | 'model';
+    content: string;
+};

@@ -6,25 +6,48 @@ import {
     CardTitle,
   } from "@/components/ui/card"
   import { ProposalSubmissionForm } from "@/components/proposal-submission-form"
+  import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+  import { AiReviewerAssistant } from "@/components/ai-reviewer-assistant"
   
   export default function SubmitProposalPage() {
     return (
       <div className="mx-auto grid max-w-4xl gap-4">
         <div className="space-y-1.5">
-          <h1 className="text-2xl font-bold">New Proposal Submission</h1>
-          <p className="text-muted-foreground">Fill out the form below to submit your research proposal for AI evaluation.</p>
+          <h1 className="text-2xl font-bold">New Proposal</h1>
+          <p className="text-muted-foreground">Draft your proposal, get AI feedback, and submit for evaluation.</p>
         </div>
-        <Card>
-          <CardHeader>
-            <CardTitle>Proposal Details</CardTitle>
-            <CardDescription>
-              Provide all the necessary information for your proposal.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ProposalSubmissionForm />
-          </CardContent>
-        </Card>
+        <Tabs defaultValue="form">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="form">Submission Form</TabsTrigger>
+            <TabsTrigger value="assistant">AI Reviewer Assistant</TabsTrigger>
+          </TabsList>
+          <TabsContent value="form">
+            <Card>
+              <CardHeader>
+                <CardTitle>Proposal Details</CardTitle>
+                <CardDescription>
+                  Fill out the form below to submit your research proposal for AI evaluation.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ProposalSubmissionForm />
+              </CardContent>
+            </Card>
+          </TabsContent>
+          <TabsContent value="assistant">
+            <Card>
+              <CardHeader>
+                <CardTitle>AI Reviewer Assistant</CardTitle>
+                <CardDescription>
+                  Ask questions and get feedback on your draft before submitting. The AI has context of what you've typed in the form.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <AiReviewerAssistant />
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
       </div>
     )
   }

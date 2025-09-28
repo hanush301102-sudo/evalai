@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, useFormContext } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
@@ -36,7 +36,7 @@ const SubmissionSchema = z.object({
   }),
 });
 
-type SubmissionFormValues = z.infer<typeof SubmissionSchema>;
+export type SubmissionFormValues = z.infer<typeof SubmissionSchema>;
 
 export function ProposalSubmissionForm() {
   const { toast } = useToast();
@@ -44,16 +44,7 @@ export function ProposalSubmissionForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fileName, setFileName] = React.useState<string | null>(null);
 
-  const form = useForm<SubmissionFormValues>({
-    resolver: zodResolver(SubmissionSchema),
-    defaultValues: {
-      title: "",
-      abstract: "",
-      keywords: "",
-      budget: 50000,
-      fileDataUri: "",
-    },
-  });
+  const form = useFormContext<SubmissionFormValues>();
 
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -117,116 +108,114 @@ Date().toISOString(),
   };
   
   return (
-    <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(onSubmit)}
-        className="space-y-8"
-      >
-        <FormField
-          control={form.control}
-          name="title"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Proposal Title</FormLabel>
-              <FormControl>
-                <Input placeholder="e.g., Quantum Entanglement Communication" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="abstract"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Abstract</FormLabel>
-              <FormControl>
-                <Textarea
-                  placeholder="A brief summary of your research proposal..."
-                  className="min-h-[120px]"
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="keywords"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Keywords</FormLabel>
-              <FormControl>
-                <Input placeholder="Quantum Physics, AI, Materials Science" {...field} />
-              </FormControl>
-              <FormDescription>
-                Comma-separated list of keywords.
-              </FormDescription>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="budget"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Budget (USD)</FormLabel>
-              <FormControl>
-                <Input type="number" placeholder="50000" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="fileDataUri"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Proposal Document</FormLabel>
-              <FormControl>
-                <div>
-                  <input type="hidden" {...field} />
-                  <div className="relative flex justify-center w-full h-32 px-6 pt-5 pb-6 border-2 border-dashed rounded-md border-border">
-                    <div className="space-y-1 text-center">
-                      <UploadCloud className="w-10 h-10 mx-auto text-muted-foreground" />
-                      <div className="flex text-sm text-muted-foreground">
-                        <Label
-                          htmlFor="file-upload"
-                          className="relative font-medium bg-transparent rounded-md cursor-pointer text-primary hover:text-primary/80 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-ring"
-                        >
-                          <span>Upload a file</span>
-                          <input id="file-upload" name="file-upload" type="file" className="sr-only" onChange={handleFileChange} accept=".pdf,.doc,.docx,.txt" />
-                        </Label>
-                        <p className="pl-1">or drag and drop</p>
-                      </div>
-                      <p className="text-xs text-muted-foreground">PDF, DOC, DOCX, TXT up to 10MB</p>
-                      {fileName && <p className="text-xs text-foreground pt-2">{fileName}</p>}
+    <form
+      onSubmit={form.handleSubmit(onSubmit)}
+      className="space-y-8"
+    >
+      <FormField
+        control={form.control}
+        name="title"
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>Proposal Title</FormLabel>
+            <FormControl>
+              <Input placeholder="e.g., Quantum Entanglement Communication" {...field} />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+      <FormField
+        control={form.control}
+        name="abstract"
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>Abstract</FormLabel>
+            <FormControl>
+              <Textarea
+                placeholder="A brief summary of your research proposal..."
+                className="min-h-[120px]"
+                {...field}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+      <FormField
+        control={form.control}
+        name="keywords"
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>Keywords</FormLabel>
+            <FormControl>
+              <Input placeholder="Quantum Physics, AI, Materials Science" {...field} />
+            </FormControl>
+            <FormDescription>
+              Comma-separated list of keywords.
+            </FormDescription>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+      <FormField
+        control={form.control}
+        name="budget"
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>Budget (USD)</FormLabel>
+            <FormControl>
+              <Input type="number" placeholder="50000" {...field} />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+      <FormField
+        control={form.control}
+        name="fileDataUri"
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>Proposal Document</FormLabel>
+            <FormControl>
+              <div>
+                <input type="hidden" {...field} />
+                <div className="relative flex justify-center w-full h-32 px-6 pt-5 pb-6 border-2 border-dashed rounded-md border-border">
+                  <div className="space-y-1 text-center">
+                    <UploadCloud className="w-10 h-10 mx-auto text-muted-foreground" />
+                    <div className="flex text-sm text-muted-foreground">
+                      <Label
+                        htmlFor="file-upload"
+                        className="relative font-medium bg-transparent rounded-md cursor-pointer text-primary hover:text-primary/80 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-ring"
+                      >
+                        <span>Upload a file</span>
+                        <input id="file-upload" name="file-upload" type="file" className="sr-only" onChange={handleFileChange} accept=".pdf,.doc,.docx,.txt" />
+                      </Label>
+                      <p className="pl-1">or drag and drop</p>
                     </div>
+                    <p className="text-xs text-muted-foreground">PDF, DOC, DOCX, TXT up to 10MB</p>
+                    {fileName && <p className="text-xs text-foreground pt-2">{fileName}</p>}
                   </div>
                 </div>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+              </div>
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+      
+      <div className="flex justify-end">
+        <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
+          {isSubmitting ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              Submitting...
+            </>
+          ) : (
+            "Submit for Evaluation"
           )}
-        />
-        
-        <div className="flex justify-end">
-          <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-            {isSubmitting ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Submitting...
-              </>
-            ) : (
-              "Submit for Evaluation"
-            )}
-          </Button>
-        </div>
-      </form>
-    </Form>
+        </Button>
+      </div>
+    </form>
   );
 }
