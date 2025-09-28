@@ -7,7 +7,6 @@ import {
   PlusCircle,
   BarChart2,
   Settings,
-  User,
 } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
@@ -28,7 +27,7 @@ export function AppSidebar({ isMobile = false }: { isMobile?: boolean }) {
   const pathname = usePathname();
   const currentUser = users[0];
 
-  const navClasses = isMobile ? "" : "h-full flex-col border-r bg-card text-card-foreground";
+  const navClasses = isMobile ? "" : "h-full flex-col border-r bg-sidebar text-sidebar-foreground";
   const sidebarContent = (
     <div className={cn("flex", navClasses)}>
       <div className="flex flex-col gap-2 flex-1">

@@ -33,6 +33,7 @@ import { useSidebar } from "@/components/ui/sidebar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 import { AppSidebar } from "./app-sidebar";
+import React from 'react';
 
 function BreadcrumbResponsive() {
   const pathname = usePathname();
@@ -72,7 +73,6 @@ function BreadcrumbResponsive() {
 }
 
 export function AppHeader() {
-  const { setOpenMobile } = useSidebar();
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar-1');
 
   return (
