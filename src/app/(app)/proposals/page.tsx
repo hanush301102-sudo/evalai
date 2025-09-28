@@ -31,17 +31,45 @@ import Link from 'next/link';
 import { formatDistanceToNow } from 'date-fns';
 import { formatCurrency } from '@/lib/utils';
 import { StatusBadge } from '@/components/status-badge';
-import React, { useState, useEffect } from 'react';
-import { Proposal } from '@/lib/types';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Proposal, ProposalStatus } from '@/lib/types';
+
+const STATUS_OPTIONS: ProposalStatus[] = [
+  'Approved',
+  'Under Review',
+  'Revision Requested',
+  'Rejected',
+  'Submitted',
+];
 
 export default function ProposalsPage() {
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [isClient, setIsClient] = useState(false);
+  const [statusFilters, setStatusFilters] = useState<Set<ProposalStatus>>(new Set());
 
   useEffect(() => {
     setIsClient(true);
     getProposals().then(setProposals);
   }, []);
+
+  const handleStatusFilterChange = (status: ProposalStatus) => {
+    setStatusFilters(prev => {
+      const newFilters = new Set(prev);
+      if (newFilters.has(status)) {
+        newFilters.delete(status);
+      } else {
+        newFilters.add(status);
+      }
+      return newFilters;
+    });
+  };
+
+  const filteredProposals = useMemo(() => {
+    if (statusFilters.size === 0) {
+      return proposals;
+    }
+    return proposals.filter(p => statusFilters.has(p.status));
+  }, [proposals, statusFilters]);
 
   if (!isClient) {
     return null;
@@ -66,7 +94,7 @@ export default function ProposalsPage() {
           <div className="flex items-center gap-4">
             <div className="flex-1">
               <CardTitle>All Proposals</CardTitle>
-              <CardDescription>{proposals.length} total proposals</CardDescription>
+              <CardDescription>{filteredProposals.length} of {proposals.length} total proposals shown</CardDescription>
             </div>
             <div className="flex items-center gap-2">
               <DropdownMenu>
@@ -76,12 +104,18 @@ export default function ProposalsPage() {
                     <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">Filter</span>
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuLabel>Filter by</DropdownMenuLabel>
+                <DropdownMenuContent align="end" onPointerDownOutside={(e) => e.preventDefault()}>
+                  <DropdownMenuLabel>Filter by Status</DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuCheckboxItem checked>Approved</DropdownMenuCheckboxItem>
-                  <DropdownMenuCheckboxItem>Under Review</DropdownMenuCheckboxItem>
-                  <DropdownMenuCheckboxItem>Rejected</DropdownMenuCheckboxItem>
+                  {STATUS_OPTIONS.map(status => (
+                    <DropdownMenuCheckboxItem
+                      key={status}
+                      checked={statusFilters.has(status)}
+                      onCheckedChange={() => handleStatusFilterChange(status)}
+                    >
+                      {status}
+                    </DropdownMenuCheckboxItem>
+                  ))}
                 </DropdownMenuContent>
               </DropdownMenu>
               <Button size="sm" variant="outline" className="h-8 gap-1">
@@ -106,8 +140,8 @@ export default function ProposalsPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {proposals.length > 0 ? (
-                proposals.map((proposal) => (
+              {filteredProposals.length > 0 ? (
+                filteredProposals.map((proposal) => (
                 <TableRow key={proposal.id}>
                   <TableCell className="font-mono text-xs">{proposal.id}</TableCell>
                   <TableCell className="font-medium">
@@ -134,7 +168,7 @@ export default function ProposalsPage() {
               ))) : (
                 <TableRow>
                   <TableCell colSpan={6} className="h-24 text-center">
-                    No proposals found.
+                    No proposals found matching your filters.
                   </TableCell>
                 </TableRow>
               )}
