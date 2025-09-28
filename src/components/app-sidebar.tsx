@@ -19,9 +19,9 @@ import { useEffect, useState } from "react";
 import { User } from "@/lib/types";
 
 const navigation = [
-  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { name: "Proposals", href: "/proposals", icon: FileText },
   { name: "Submit", href: "/submit", icon: PlusCircle },
+  { name: "Proposals", href: "/proposals", icon: FileText },
+  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Analytics", href: "/analytics", icon: BarChart2 },
 ];
 
