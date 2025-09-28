@@ -98,7 +98,13 @@ export function ProposalSubmissionForm() {
   return (
     <Form {...form}>
       <form
-        action={dispatch}
+        onSubmit={form.handleSubmit(data => {
+            const formData = new FormData();
+            Object.entries(data).forEach(([key, value]) => {
+                formData.append(key, String(value));
+            });
+            dispatch(formData);
+        })}
         className="space-y-8"
       >
         <FormField
@@ -189,7 +195,6 @@ export function ProposalSubmissionForm() {
             </FormItem>
           )}
         />
-        <input type="hidden" {...form.register('fileDataUri')} />
         
         {state.errors?.server && (
             <div className="text-sm font-medium text-destructive">{state.errors.server[0]}</div>
