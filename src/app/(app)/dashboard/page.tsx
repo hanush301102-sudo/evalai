@@ -26,7 +26,6 @@ import {
 import { getProposals } from "@/lib/data";
 import { formatCurrency } from "@/lib/utils";
 import { StatusBadge } from "@/components/status-badge";
-import { ProposalScoreChart } from "@/components/proposal-score-chart";
 import { formatDistanceToNow } from "date-fns";
 import { useState, useEffect } from "react";
 import { type Proposal } from "@/lib/types";
@@ -34,7 +33,6 @@ import { type Proposal } from "@/lib/types";
 export default function Dashboard() {
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [recentProposals, setRecentProposals] = useState<Proposal[]>([]);
-  const [submissionData, setSubmissionData] = useState<any[]>([]);
   const [isClient, setIsClient] = useState(false);
   const [totalProposals, setTotalProposals] = useState(0);
   const [approvedCount, setApprovedCount] = useState(0);
@@ -51,13 +49,6 @@ export default function Dashboard() {
       setPendingCount(data.filter(p => ['Submitted', 'Under Review'].includes(p.status)).length);
       setTotalBudget(data.reduce((sum, p) => sum + p.budget, 0));
     });
-
-    setSubmissionData([
-        { month: "Aug", total: Math.floor(Math.random() * 5) + 1 },
-        { month: "Sep", total: Math.floor(Math.random() * 5) + 1 },
-        { month: "Oct", total: Math.floor(Math.random() * 5) + 1 },
-        { month: "Nov", total: Math.floor(Math.random() * 5) + 1 },
-      ]);
   }, []);
   
   if (!isClient) {
@@ -121,8 +112,8 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         </div>
-        <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
-          <Card className="xl:col-span-2">
+        <div className="grid gap-4 md:gap-8">
+          <Card>
             <CardHeader className="flex flex-row items-center">
               <div className="grid gap-2">
                 <CardTitle>Recent Proposals</CardTitle>
@@ -177,17 +168,6 @@ export default function Dashboard() {
                   )}
                 </TableBody>
               </Table>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Submission Trends</CardTitle>
-              <CardDescription>
-                Number of submissions over the last 4 months.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ProposalScoreChart data={submissionData} type="bar"/>
             </CardContent>
           </Card>
         </div>
