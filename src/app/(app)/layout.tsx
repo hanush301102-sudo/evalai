@@ -1,5 +1,6 @@
 import { AppHeader } from "@/components/app-header";
 import { AppSidebar } from "@/components/app-sidebar";
+import { AppleStyleDock } from "@/components/dock-demo";
 import {
   SidebarProvider,
   Sidebar,
@@ -17,6 +18,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <main className="flex-1 p-4 lg:p-8">
           {children}
         </main>
+        <AppleStyleDock />
       </SidebarInset>
     </SidebarProvider>
   );

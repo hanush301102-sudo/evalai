@@ -1,0 +1,66 @@
+'use client';
+
+import {
+  LayoutDashboard,
+  FileText,
+  PlusCircle,
+  BarChart2,
+  Settings,
+  Users,
+} from 'lucide-react';
+import Link from 'next/link';
+
+import { Dock, DockIcon, DockItem, DockLabel } from '@/components/ui/dock';
+
+const data = [
+    {
+      title: 'Dashboard',
+      icon: <LayoutDashboard className='h-full w-full' />,
+      href: '/dashboard',
+    },
+    {
+      title: 'Proposals',
+      icon: <FileText className='h-full w-full' />,
+      href: '/proposals',
+    },
+    {
+      title: 'Submit',
+      icon: <PlusCircle className='h-full w-full' />,
+      href: '/submit',
+    },
+    {
+      title: 'Analytics',
+      icon: <BarChart2 className='h-full w-full' />,
+      href: '/analytics',
+    },
+    {
+      title: 'Settings',
+      icon: <Settings className='h-full w-full' />,
+      href: '/settings',
+    },
+    {
+        title: 'Admin',
+        icon: <Users className='h-full w-full' />,
+        href: '/admin',
+      },
+  ];
+
+export function AppleStyleDock() {
+  return (
+    <div className='fixed bottom-2 left-1/2 z-50 max-w-full -translate-x-1/2'>
+      <Dock className='items-end pb-3 bg-card-dark/80 backdrop-blur-sm border-border-dark'>
+        {data.map((item, idx) => (
+          <DockItem
+            key={idx}
+            className='aspect-square rounded-full bg-white/5'
+          >
+            <Link href={item.href} className='flex h-full w-full items-center justify-center'>
+              <DockLabel>{item.title}</DockLabel>
+              <DockIcon>{item.icon}</DockIcon>
+            </Link>
+          </DockItem>
+        ))}
+      </Dock>
+    </div>
+  );
+}
