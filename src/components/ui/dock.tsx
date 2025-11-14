@@ -180,6 +180,7 @@ function DockLabel({ children, className, ...rest }: DockLabelProps) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    if (!isHovered) return;
     const unsubscribe = isHovered.on('change', (latest) => {
       setIsVisible(latest === 1);
     });
@@ -217,7 +218,7 @@ function DockIcon({ children, className, ...rest }: DockIconProps) {
 
   return (
     <motion.div
-      style={{ width: widthTransform }}
+      style={{ width: width ? widthTransform : undefined }}
       className={cn('flex items-center justify-center', className)}
     >
       {children}
