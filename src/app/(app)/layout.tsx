@@ -12,11 +12,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <Sidebar>
         <AppSidebar />
       </Sidebar>
-      <SidebarInset>
+      <SidebarInset className="flex flex-col">
         <AppHeader />
-        <div className="p-4 lg:p-8">
+        <main className="flex-1 p-4 lg:p-8">
           {children}
-        </div>
+        </main>
       </SidebarInset>
     </SidebarProvider>
   );
