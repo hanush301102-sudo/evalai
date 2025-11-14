@@ -18,6 +18,7 @@ import {
   useMemo,
   useRef,
   useState,
+  isValidElement,
 } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -108,7 +109,7 @@ function Dock({
           mouseX.set(Infinity);
         }}
         className={cn(
-          'mx-auto flex w-fit gap-4 rounded-2xl bg-gray-50 px-4 dark:bg-neutral-900',
+          'mx-auto flex w-fit gap-4 rounded-2xl bg-card-dark/80 backdrop-blur-sm border-border-dark px-4',
           className
         )}
         style={{ height: panelHeight }}
@@ -159,9 +160,16 @@ function DockItem({ children, className }: DockItemProps) {
       role='button'
       aria-haspopup='true'
     >
-      {Children.map(children, (child) =>
-        cloneElement(child as React.ReactElement, { width, isHovered })
-      )}
+      {Children.map(children, (child) => {
+        if (isValidElement(child)) {
+          return cloneElement(child, {
+            // @ts-expect-error
+            width,
+            isHovered,
+          });
+        }
+        return child;
+      })}
     </motion.div>
   );
 }
