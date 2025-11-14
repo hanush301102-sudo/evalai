@@ -110,7 +110,7 @@ void main(){gl_Position=position;}`;
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
 
-      if (!gl.getProgramParameter(shader, gl.COMPILE_STATUS)) {
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
         result = gl.getShaderInfoLog(shader);
       }
       gl.deleteShader(shader);
@@ -304,8 +304,6 @@ void main(){gl_Position=position;}`;
     }
     
     animationFrameRef.current = requestAnimationFrame(loop);
-    
-    window.addEventListener('resize', resize);
     
     return () => {
       window.removeEventListener('resize', resize);
