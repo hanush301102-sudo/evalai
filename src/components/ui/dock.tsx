@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -162,8 +163,7 @@ function DockItem({ children, className }: DockItemProps) {
     >
       {Children.map(children, (child) => {
         if (isValidElement(child)) {
-          return cloneElement(child, {
-            // @ts-expect-error
+          return cloneElement(child as React.ReactElement, {
             width,
             isHovered,
           });
@@ -212,9 +212,9 @@ function DockLabel({ children, className, ...rest }: DockLabelProps) {
 
 function DockIcon({ children, className, ...rest }: DockIconProps) {
   const restProps = rest as Record<string, unknown>;
-  const width = restProps['width'] as MotionValue<number>;
+  const width = restProps['width'] as MotionValue<number> | undefined;
 
-  const widthTransform = useTransform(width, (val) => val / 2);
+  const widthTransform = useTransform(width || useMotionValue(0), (val) => val / 2);
 
   return (
     <motion.div
