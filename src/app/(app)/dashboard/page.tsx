@@ -29,6 +29,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { formatDistanceToNow } from "date-fns";
 import { useState, useEffect } from "react";
 import { type Proposal } from "@/lib/types";
+import { Badge } from "@/components/ui/badge";
 
 export default function Dashboard() {
   const [proposals, setProposals] = useState<Proposal[]>([]);
@@ -136,12 +137,17 @@ export default function Dashboard() {
                     <TableHead className="hidden xl:table-cell">
                       Submitted
                     </TableHead>
+                    <TableHead>Scores</TableHead>
                     <TableHead className="text-right">Budget</TableHead>
                     <TableHead className="text-right">Status</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {recentProposals.length > 0 ? recentProposals.map((proposal) => (
+                  {recentProposals.length > 0 ? recentProposals.map((proposal) => {
+                    const latestVersion = proposal.versions[proposal.versions.length - 1];
+                    const evaluation = latestVersion?.evaluation;
+                    
+                    return (
                     <TableRow key={proposal.id}>
                       <TableCell>
                         <Link href={`/proposals/${proposal.id}`} className="hover:underline">
@@ -154,6 +160,17 @@ export default function Dashboard() {
                       <TableCell className="hidden xl:table-cell">
                         {formatDistanceToNow(new Date(proposal.submittedAt), { addSuffix: true })}
                       </TableCell>
+                      <TableCell>
+                        {evaluation ? (
+                          <div className="flex gap-1.5 flex-wrap">
+                            <Badge variant="secondary">N: {evaluation.noveltyScore}</Badge>
+                            <Badge variant="secondary">F: {evaluation.technicalFeasibilityScore}</Badge>
+                            <Badge variant="secondary">C: {evaluation.financialComplianceScore}</Badge>
+                          </div>
+                        ) : (
+                          <span className="text-muted-foreground text-xs">N/A</span>
+                        )}
+                      </TableCell>
                       <TableCell className="text-right">
                         {formatCurrency(proposal.budget)}
                       </TableCell>
@@ -161,9 +178,9 @@ export default function Dashboard() {
                         <StatusBadge status={proposal.status} />
                       </TableCell>
                     </TableRow>
-                  )) : (
+                  )}) : (
                     <TableRow>
-                      <TableCell colSpan={4} className="text-center">No recent proposals.</TableCell>
+                      <TableCell colSpan={5} className="text-center">No recent proposals.</TableCell>
                     </TableRow>
                   )}
                 </TableBody>
