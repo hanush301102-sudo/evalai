@@ -16,6 +16,10 @@ import {
   MessageSquare,
   History,
   Download,
+  Star,
+  Zap,
+  ShieldCheck,
+  ClipboardList,
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -234,6 +238,40 @@ export default function ProposalDetailPage() {
                             </li>
                         ))}
                     </ul>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><ClipboardList className="h-5 w-5"/> Analysis Scores</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    {evaluation ? (
+                        <div className="space-y-4">
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-2">
+                                    <Star className="h-4 w-4 text-yellow-500" />
+                                    <span className="font-medium text-sm">Novelty</span>
+                                </div>
+                                <span className="font-semibold">{evaluation.noveltyScore}</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-2">
+                                    <Zap className="h-4 w-4 text-blue-500" />
+                                    <span className="font-medium text-sm">Feasibility</span>
+                                </div>
+                                <span className="font-semibold">{evaluation.technicalFeasibilityScore}</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-2">
+                                    <ShieldCheck className="h-4 w-4 text-green-500" />
+                                    <span className="font-medium text-sm">Compliance</span>
+                                </div>
+                                <span className="font-semibold">{evaluation.financialComplianceScore}</span>
+                            </div>
+                        </div>
+                    ) : (
+                        <p className="text-sm text-muted-foreground text-center">No scores available.</p>
+                    )}
                 </CardContent>
             </Card>
           </div>
