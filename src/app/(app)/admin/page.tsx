@@ -39,12 +39,18 @@ const roleStyles: Record<User['role'], string> = {
 
 export default function AdminUsersPage() {
   const [users, setUsers] = useState<User[]>([]);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     // In a real app, you'd fetch this from an API.
     // For now, we'll continue to use the mock data function.
     setUsers(getUsers());
+    setIsClient(true);
   }, []);
+
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <>

@@ -48,8 +48,8 @@ export default function ProposalsPage() {
   const [statusFilters, setStatusFilters] = useState<Set<ProposalStatus>>(new Set());
 
   useEffect(() => {
-    setIsClient(true);
     getProposals().then(setProposals);
+    setIsClient(true);
   }, []);
 
   const handleStatusFilterChange = (status: ProposalStatus) => {

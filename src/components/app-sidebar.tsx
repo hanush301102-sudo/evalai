@@ -36,8 +36,8 @@ export function AppSidebar({ isMobile = false }: { isMobile?: boolean }) {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    setIsClient(true);
     setCurrentUser(getUsers()[0]);
+    setIsClient(true);
   }, []);
 
   if (!isClient) {

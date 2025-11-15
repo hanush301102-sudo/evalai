@@ -16,6 +16,7 @@ export default function SettingsPage() {
   const { toast } = useToast();
   const [currentUser, setCurrentUser] = useState<User | undefined>(undefined);
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setCurrentUser(getUsers()[0]);
@@ -26,6 +27,7 @@ export default function SettingsPage() {
     if (isDark) {
       document.documentElement.classList.add('dark');
     }
+    setIsClient(true);
   }, []);
 
   const handleThemeChange = (checked: boolean) => {
@@ -47,7 +49,7 @@ export default function SettingsPage() {
     });
   }
 
-  if (!currentUser) {
+  if (!isClient || !currentUser) {
     return null; // Or a loading spinner
   }
 
