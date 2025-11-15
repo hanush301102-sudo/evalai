@@ -45,6 +45,19 @@ const data = [
       },
   ];
 
+type LinkWrapperProps = {
+  children: React.ReactNode;
+  href: string;
+  isHovered?: MotionValue<number>;
+  width?: MotionValue<number>;
+};
+
+const LinkWrapper = ({ children, href, ...props }: LinkWrapperProps) => {
+  // We are stripping isHovered and width so they don't get passed to the Link component
+  return <Link href={href} {...props}>{children}</Link>;
+};
+
+
 export function AppleStyleDock() {
   return (
     <div className='fixed bottom-2 left-1/2 z-50 max-w-full -translate-x-1/2'>
@@ -54,10 +67,10 @@ export function AppleStyleDock() {
             key={idx}
             className='aspect-square rounded-full bg-white/5'
           >
-            <Link href={item.href} className='flex h-full w-full items-center justify-center'>
+            <LinkWrapper href={item.href} className='flex h-full w-full items-center justify-center'>
               <DockLabel>{item.title}</DockLabel>
               <DockIcon>{item.icon}</DockIcon>
-            </Link>
+            </LinkWrapper>
           </DockItem>
         ))}
       </Dock>

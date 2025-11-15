@@ -126,12 +126,6 @@ function Dock({
   );
 }
 
-// Wrapper component to strip out custom props before passing them to a DOM element.
-const CleanProps = forwardRef<HTMLAnchorElement, { isHovered?: MotionValue<number>; width?: MotionValue<number>; [key: string]: any }>(({ isHovered, width, ...props }, ref) => {
-  return <a ref={ref} {...props} />;
-});
-CleanProps.displayName = "CleanProps";
-
 
 function DockItem({ children, className }: DockItemProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -171,22 +165,11 @@ function DockItem({ children, className }: DockItemProps) {
     >
       {Children.map(children, (child) => {
         if (isValidElement(child)) {
-          // If the child is a Link component, we need to pass a clean anchor tag to it.
-          if (child.type.displayName === "Link") {
-             return cloneElement(child as React.ReactElement, {
-              children: Children.map(child.props.children, (grandchild) => {
-                if (isValidElement(grandchild)) {
-                  return cloneElement(grandchild as React.ReactElement, {
-                    isHovered,
-                    width,
-                  });
-                }
-                return grandchild;
-              }),
-            });
-          }
-          // For direct children like DockLabel or DockIcon
-          return cloneElement(child as React.ReactElement, { isHovered, width });
+           return cloneElement(child as React.ReactElement, {
+            ...child.props,
+            isHovered: isHovered,
+            width: width,
+           });
         }
         return child;
       })}
