@@ -64,11 +64,11 @@ const LinkWrapper = ({ children, href }: LinkWrapperProps) => {
 export function AppleStyleDock() {
   return (
     <div className='fixed bottom-2 left-1/2 z-50 -translate-x-1/2'>
-      <Dock className='items-end pb-3 bg-card-dark/80 backdrop-blur-sm border-border-dark'>
+      <Dock className='bg-card/80 backdrop-blur-sm border-border'>
         {data.map((item, idx) => (
           <DockItem
             key={idx}
-            className='aspect-square rounded-full bg-white/5'
+            className='aspect-square rounded-full'
           >
             <LinkWrapper href={item.href}>
               <DockLabel>{item.title}</DockLabel>
