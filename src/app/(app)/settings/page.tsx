@@ -49,7 +49,7 @@ export default function SettingsPage() {
     });
   }
 
-  if (!isClient || !currentUser) {
+  if (!isClient) {
     return null; // Or a loading spinner
   }
 
@@ -76,11 +76,11 @@ export default function SettingsPage() {
               <CardContent className="pt-6 space-y-6">
                 <div className="space-y-2">
                   <Label htmlFor="name">Name</Label>
-                  <Input id="name" defaultValue={currentUser.name} />
+                  <Input id="name" defaultValue={currentUser?.name} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" defaultValue={currentUser.email} />
+                  <Input id="email" type="email" defaultValue={currentUser?.email} />
                 </div>
               </CardContent>
               <div className="flex justify-end p-6 pt-0">

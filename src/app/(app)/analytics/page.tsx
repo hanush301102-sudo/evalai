@@ -19,8 +19,8 @@ export default function AnalyticsPage() {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    setIsClient(true);
     getProposals().then(setProposals);
+    setIsClient(true);
   }, []);
 
   if (!isClient) {

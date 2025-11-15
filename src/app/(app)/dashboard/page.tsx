@@ -4,10 +4,6 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   ArrowDownRight,
-  FileText,
-  CheckCircle2,
-  AlertCircle,
-  DollarSign,
 } from "lucide-react";
 import {
   Card,
@@ -29,7 +25,6 @@ import { StatusBadge } from "@/components/status-badge";
 import { format } from "date-fns";
 import { useState, useEffect } from "react";
 import { type Proposal } from "@/lib/types";
-import { AnalyticsCharts } from "@/components/analytics-charts";
 
 export default function Dashboard() {
   const [proposals, setProposals] = useState<Proposal[]>([]);
@@ -41,7 +36,6 @@ export default function Dashboard() {
   const [totalBudget, setTotalBudget] = useState(0);
 
   useEffect(() => {
-    setIsClient(true);
     getProposals().then(data => {
       setProposals(data);
       setRecentProposals(data.slice(0, 4));
@@ -50,6 +44,7 @@ export default function Dashboard() {
       setPendingCount(data.filter(p => ['Submitted', 'Under Review'].includes(p.status)).length);
       setTotalBudget(data.reduce((sum, p) => sum + p.budget, 0));
     });
+    setIsClient(true);
   }, []);
   
   if (!isClient) {
@@ -143,4 +138,3 @@ export default function Dashboard() {
     </main>
   );
 }
-
