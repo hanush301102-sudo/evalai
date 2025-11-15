@@ -20,6 +20,7 @@ import {
   useRef,
   useState,
   isValidElement,
+  forwardRef,
 } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -125,6 +126,13 @@ function Dock({
   );
 }
 
+// Wrapper component to strip out custom props before passing them to a DOM element.
+const CleanProps = forwardRef<HTMLAnchorElement, { isHovered?: MotionValue<number>; width?: MotionValue<number>; [key: string]: any }>(({ isHovered, width, ...props }, ref) => {
+  return <a ref={ref} {...props} />;
+});
+CleanProps.displayName = "CleanProps";
+
+
 function DockItem({ children, className }: DockItemProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -163,10 +171,22 @@ function DockItem({ children, className }: DockItemProps) {
     >
       {Children.map(children, (child) => {
         if (isValidElement(child)) {
-          return cloneElement(child as React.ReactElement, {
-            width,
-            isHovered,
-          });
+          // If the child is a Link component, we need to pass a clean anchor tag to it.
+          if (child.type.displayName === "Link") {
+             return cloneElement(child as React.ReactElement, {
+              children: Children.map(child.props.children, (grandchild) => {
+                if (isValidElement(grandchild)) {
+                  return cloneElement(grandchild as React.ReactElement, {
+                    isHovered,
+                    width,
+                  });
+                }
+                return grandchild;
+              }),
+            });
+          }
+          // For direct children like DockLabel or DockIcon
+          return cloneElement(child as React.ReactElement, { isHovered, width });
         }
         return child;
       })}
@@ -176,7 +196,7 @@ function DockItem({ children, className }: DockItemProps) {
 
 function DockLabel({ children, className, ...rest }: DockLabelProps) {
   const restProps = rest as Record<string, unknown>;
-  const isHovered = restProps['isHovered'] as MotionValue<number>;
+  const isHovered = (restProps['isHovered'] as MotionValue<number>) || useMotionValue(0);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -212,13 +232,13 @@ function DockLabel({ children, className, ...rest }: DockLabelProps) {
 
 function DockIcon({ children, className, ...rest }: DockIconProps) {
   const restProps = rest as Record<string, unknown>;
-  const width = restProps['width'] as MotionValue<number> | undefined;
+  const width = (restProps['width'] as MotionValue<number>) || useMotionValue(40);
 
-  const widthTransform = useTransform(width || useMotionValue(0), (val) => val / 2);
+  const widthTransform = useTransform(width, (val) => val / 2);
 
   return (
     <motion.div
-      style={{ width: width ? widthTransform : undefined }}
+      style={{ width: widthTransform }}
       className={cn('flex items-center justify-center', className)}
     >
       {children}
