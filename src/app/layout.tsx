@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
-import { Toaster } from '@/components/ui/toaster';
+import { ClientProviders } from '@/components/ClientProviders';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -17,9 +17,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} h-full`}>
-      <body className="font-body antialiased h-full" suppressHydrationWarning={true}>
-        {children}
-        <Toaster />
+      <body className="font-body antialiased h-full">
+        <ClientProviders>
+          {children}
+        </ClientProviders>
       </body>
     </html>
   );
