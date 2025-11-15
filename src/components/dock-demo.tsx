@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -54,9 +55,9 @@ type LinkWrapperProps = {
   width?: MotionValue<number>;
 };
 
-const LinkWrapper = ({ children, href, ...props }: LinkWrapperProps) => {
+const LinkWrapper = ({ children, href }: LinkWrapperProps) => {
   // We are stripping isHovered and width so they don't get passed to the Link component
-  return <Link href={href} {...props}>{children}</Link>;
+  return <Link href={href} className="flex h-full w-full items-center justify-center">{children}</Link>;
 };
 
 
@@ -69,7 +70,7 @@ export function AppleStyleDock() {
             key={idx}
             className='aspect-square rounded-full bg-white/5'
           >
-            <LinkWrapper href={item.href} className='flex h-full w-full items-center justify-center'>
+            <LinkWrapper href={item.href}>
               <DockLabel>{item.title}</DockLabel>
               <DockIcon>{item.icon}</DockIcon>
             </LinkWrapper>
