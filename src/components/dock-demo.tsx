@@ -11,6 +11,7 @@ import {
 import Link from 'next/link';
 
 import { Dock, DockIcon, DockItem, DockLabel } from '@/components/ui/dock';
+import type { MotionValue } from 'framer-motion';
 
 const data = [
     {
@@ -48,6 +49,7 @@ const data = [
 type LinkWrapperProps = {
   children: React.ReactNode;
   href: string;
+  // These props are passed by DockItem but we don't want to pass them to Link
   isHovered?: MotionValue<number>;
   width?: MotionValue<number>;
 };
